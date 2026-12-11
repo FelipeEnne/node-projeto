@@ -70,7 +70,7 @@ exports.editAction = async (req, res) => {
             { slug:req.params.slug, author: req.user._id },
             update,
             {
-                new:true,
+                returnDocument:'after',
                 runValidators:true
             }
         );
