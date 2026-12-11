@@ -77,7 +77,7 @@ exports.profileAction = async (req, res) => {
         await User.findOneAndUpdate(
             { _id:req.user._id},
             { name:req.body.name, email:req.body.email },
-            { new:true, runValidators:true }
+            { returnDocument:'after', runValidators:true }
         );
     } catch(e) {
         req.flash('error', 'Não foi possível atualizar os dados');

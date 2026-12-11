@@ -22,7 +22,7 @@ const postSchema = new mongoose.Schema({
     }
 });
 
-postSchema.pre('save', async function(next){
+postSchema.pre('save', async function(){
     if(this.isModified('title')) {
         this.slug = slug(this.title,{lower:true});
 
@@ -36,9 +36,6 @@ postSchema.pre('save', async function(next){
 
 
     }
-    
-    next();
-    
 });
 
 postSchema.statics.getTagsList =  function() {
